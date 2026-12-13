@@ -18,7 +18,7 @@ def getWord():
                         relief='solid')
             label.grid(row=guessnum, column=kk, sticky=tk.NSEW)
 
-            if guessedWork[kk] in chosenWord:
+            if guessedWord[kk] in chosenWord:
                 if guessedWord[kk] == chosenWord[kk]:
                     label.config(bg='green')
                     label.config(fg='white')
