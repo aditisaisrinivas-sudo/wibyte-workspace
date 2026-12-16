@@ -43,7 +43,40 @@ total_seconds_left = dd.seonds
 #convert seconds to hrs, min, sec
 
 seconds_left = total_seconds_left % 60
-total_mins_left = 
+total_mins_left = total_seconds_left//60
+hrs_left = total_mins_left//60
+minutes_left = total_mins_left % 60
+
+total_mins_left, seconds_left = divmod(total_seconds_left, 60)
+hrs_left, minutes_left = divmod(total_mins_left, 60)
+
+#print('Your next birthday is', days_left, 'days', hrs_left, 'hrs', minutes_left, 'mins', seconds_left, 'secs away.')
+input()
+
+
+while next_bday > current_time:
+    current_time = dt.datime.now()
+    dd = next_bday - current_time
+    days_left = dd.days
+    total_seconds_left = dd.seconds
+
+
+    #convert sec to hrs, min, sec
+
+    seconds_left = total_seconds_left % 60
+    total_mins_left = total_seconds_left//60
+    hrs_left = total_mins_left//60
+    minutes_left = total_mins_left % 60
+
+    print('Your next birthday is', days_left, 'days', hrs_left, 'hrs', minutes_left, 'mins', seconds_left, 'secs away.', end = '\r')
+
+
+    time.sleep(1)
+
+
+
+
+
 
 
 
