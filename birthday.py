@@ -7,11 +7,20 @@ print('Here, we will find out when your next birthday is!')
 
 print()
 year = (int(input('Which year were you born in?')))
-date = (int(input('Which month were you born in? - 1 Jan, 2 Feb, etc.')))
+month = (int(input('Which month were you born in? - 1 Jan, 2 Feb, etc.')))
 day = (int(input('Which day were you born in?')))
 
+date_birth = dt.datetime(year, month, day)
 
-date_birth = dt.datetime.now()
+weekday_names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+weekday_num = date_birth.weekday()
+print('You may have forgotten which day of the week it was..')
+print('But I can tell you..it was a ...', end = ' ')
+print(weekday_names[weekday_num])
+
+
+
+current_time = dt.datetime.now()
 thisyear = current_time.year
 thisyear_bday = dt.datetime(thisyear, month, day)
 
@@ -35,8 +44,7 @@ print()
 dd = next_bday - current_time
 
 days_left = dd.days
-
-total_seconds_left = dd.seonds 
+total_seconds_left = dd.seconds 
 
 #print(type(dd))
 
@@ -55,7 +63,7 @@ input()
 
 
 while next_bday > current_time:
-    current_time = dt.datime.now()
+    current_time = dt.dateime.now()
     dd = next_bday - current_time
     days_left = dd.days
     total_seconds_left = dd.seconds
